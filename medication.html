@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Awareness - Ydhya</title>
+    <!-- Favicon (Emoji placeholder) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            padding: 40px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            margin: 40px 0 20px;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-shadow: none;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .med-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .med-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+
+        .med-icon {
+            font-size: 3rem;
+            background: rgba(16, 185, 129, 0.1);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .med-card h3 {
+            font-size: 1.25rem;
+            color: var(--secondary-dark);
+        }
+
+        .med-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .back-nav {
+            margin: 20px 0;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .warning-tag {
+            background: #fef2f2;
+            color: #991b1b;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+            border-left: 4px solid #ef4444;
+        }
+    </style>
+</head>
+
+<body style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+
+    <div id="toast-container"></div>
+
+    <div class="container animate-fade-in">
+        <nav class="back-nav">
+            <a href="intro.html" class="back-btn" data-i18n="back_selection">⬅ Back to Selection</a>
+        </nav>
+
+        <header class="page-header">
+            <h1 data-i18n="med_title">Healthcare Awareness</h1>
+            <p data-i18n="med_tagline">Providing essential health guidance for a stronger rural India.</p>
+        </header>
+
+        <style>
+            /* Premium Inline Detail Styles */
+            .med-card {
+                position: relative;
+                overflow: hidden;
+                height: auto;
+                max-height: 500px;
+                transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+                cursor: default !important;
+                /* Remove pointer from card itself */
+            }
+
+            .med-card.expanded {
+                max-height: 2000px;
+                background: white;
+                border-color: var(--secondary);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            }
+
+            .detail-content {
+                max-height: 0;
+                overflow: hidden;
+                transition: all 0.5s ease;
+                opacity: 0;
+                padding-top: 0;
+                border-top: 1px solid rgba(0, 0, 0, 0);
+                margin-top: 0;
+            }
+
+            .med-card.expanded .detail-content {
+                max-height: 1000px;
+                opacity: 1;
+                padding-top: 20px;
+                margin-top: 20px;
+                border-top: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .close-detail {
+                display: none;
+                margin-top: 15px;
+            }
+
+            .med-card.expanded .close-detail {
+                display: block;
+            }
+
+            .med-card.expanded .start-btn {
+                display: none;
+            }
+        </style>
+
+        <section>
+            <h2 class="section-title" style="color: white; border-color: rgba(255,255,255,0.2);"
+                data-i18n="common_illness">Understanding Common
+                Illnesses</h2>
+            <div class="grid grid-3">
+                <div class="med-card glass">
+                    <span class="med-icon">🤒</span>
+                    <h3 data-i18n="fever_title">Fever & Common Infections</h3>
+                    <p data-i18n="fever_short_desc">Symptoms: Body temperature above 99°F, shivering, headache, and body
+                        aches.</p>
+                    <div class="detail-content"></div>
+                    <div class="flex-center">
+                        <button class="btn btn-primary start-btn" onclick="showMedDetail(this, 'fever')"
+                            data-i18n="view_details">View
+                            Details</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideMedDetail(this)"
+                            data-i18n="close_info">Close Info</button>
+                    </div>
+                </div>
+                <div class="med-card glass">
+                    <span class="med-icon">🤧</span>
+                    <h3 data-i18n="cold_title">Cold, Cough & Flu</h3>
+                    <p data-i18n="cold_short_desc">Symptoms: Blocked or runny nose, constant sneezing, sore throat, and
+                        cough.</p>
+                    <div class="detail-content"></div>
+                    <div class="flex-center">
+                        <button class="btn btn-primary start-btn" onclick="showMedDetail(this, 'cold')"
+                            data-i18n="view_details">View
+                            Details</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideMedDetail(this)"
+                            data-i18n="close_info">Close Info</button>
+                    </div>
+                </div>
+                <div class="med-card glass">
+                    <span class="med-icon">🤰</span>
+                    <h3 data-i18n="pregnancy_title">Safe Pregnancy Guidance</h3>
+                    <p data-i18n="pregnancy_short_desc">Essentials: Every pregnant woman needs at least 4 health
+                        checkups. Detailed care inside.</p>
+                    <div class="detail-content"></div>
+                    <div class="flex-center">
+                        <button class="btn btn-primary start-btn" onclick="showMedDetail(this, 'pregnancy')"
+                            data-i18n="view_details">View
+                            Details</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideMedDetail(this)"
+                            data-i18n="close_info">Close Info</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title" style="color: white; border-color: rgba(255,255,255,0.2);"
+                data-i18n="daily_preventive">Daily Preventive
+                Practices</h2>
+            <div class="grid grid-2">
+                <div class="med-card glass">
+                    <span class="med-icon">🧼</span>
+                    <h3 data-i18n="hygiene_title">Hygiene & Cleanliness</h3>
+                    <p data-i18n="hygiene_short_desc">Water Safety: Always drink filtered or boiled water. Proper
+                        handwashing steps inside.</p>
+                    <div class="detail-content"></div>
+                    <div class="flex-center">
+                        <button class="btn btn-primary start-btn" onclick="showMedDetail(this, 'hygiene')"
+                            data-i18n="view_details">View
+                            Details</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideMedDetail(this)"
+                            data-i18n="close_info">Close Info</button>
+                    </div>
+                </div>
+                <div class="med-card glass">
+                    <span class="med-icon">🍎</span>
+                    <h3 data-i18n="nutrition_title">Nutrition & Immunity</h3>
+                    <p data-i18n="nutrition_short_desc">Balanced Diet: Learn about 'Pancharatna' Foods - Cereals,
+                        Pulses, and more.</p>
+                    <div class="detail-content"></div>
+                    <div class="flex-center">
+                        <button class="btn btn-primary start-btn" onclick="showMedDetail(this, 'nutrition')"
+                            data-i18n="view_details">View
+                            Details</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideMedDetail(this)"
+                            data-i18n="close_info">Close Info</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title" style="color: white; border-color: rgba(255,255,255,0.2);"
+                data-i18n="medicine_awareness">Medicine Awareness</h2>
+            <div class="grid grid-2">
+                <div class="med-card glass">
+                    <span class="med-icon">💊</span>
+                    <h3 data-i18n="medicine_wisely">Using Medicines Wisely</h3>
+                    <p data-i18n="medicine_wisely_short_desc">Safety Check: Knowledge on antibiotics, expiry dates, and
+                        safe consumption.</p>
+                    <div class="detail-content"></div>
+                    <div class="flex-center">
+                        <button class="btn btn-primary start-btn" onclick="showMedDetail(this, 'medicine_safety')"
+                            data-i18n="view_details">View
+                            Details</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideMedDetail(this)"
+                            data-i18n="close_info">Close Info</button>
+                    </div>
+                </div>
+                <div class="med-card glass">
+                    <span class="med-icon">📦</span>
+                    <h3 data-i18n="storage_title">Storage Tips</h3>
+                    <p data-i18n="storage_short_desc">How to keep medicines safe from heat and curious children.</p>
+                    <div class="detail-content"></div>
+                    <div class="flex-center">
+                        <button class="btn btn-primary start-btn" onclick="showMedDetail(this, 'storage')"
+                            data-i18n="view_details">View
+                            Details</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideMedDetail(this)"
+                            data-i18n="close_info">Close Info</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin-bottom: 60px;">
+            <h2 class="section-title" style="color: white; border-color: rgba(255,255,255,0.2);"
+                data-i18n="warning_signs">Serious Warning Signs
+            </h2>
+            <div class="med-card glass" style="max-width: 800px; margin: 0 auto; cursor: default;">
+                <span class="med-icon" style="background: rgba(239, 68, 68, 0.1);">🚑</span>
+                <h3 data-i18n="emergency_title">Emergency: Visit a Hospital Immediately If:</h3>
+                <ul style="color: var(--text-muted); line-height: 1.8; padding-left: 20px;">
+                    <li>High fever (above 102°F) that does not come down after 2 days.</li>
+                    <li>Sudden difficulty in breathing or fast breathing.</li>
+                    <li>Severe stomach pain or continuous vomiting.</li>
+                    <li>For pregnant women: any bleeding, sudden swelling, or severe headache.</li>
+                    <li>For children: if the child is very drowsy or having fits (convulsions).</li>
+                </ul>
+                <span class="warning-tag" data-i18n="emergency_note">Note: Ydhya is for awareness. For any health
+                    emergency, call 108 or visit the
+                    Primary Health Centre (PHC).</span>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/script.js"></script>
+
+    <!-- Floating Chatbot Button -->
+    <div class="chat-btn" onclick="toggleChat()">
+        <span>💬</span>
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chat-window" class="chat-window glass">
+        <div class="chat-header">
+            <h3 data-i18n="health_assistant_name">🏥 Ydhya Health Assistant</h3>
+            <span class="close-chat" onclick="toggleChat()">✖</span>
+        </div>
+
+        <div id="chat-messages" class="chat-messages">
+            <!-- Initial Bot Message -->
+            <div class="message bot" data-i18n="health_assistant_welcome">
+                Hello! I am your Ydhya Health Assistant. I can help you understand symptoms and stay healthy.
+                <div class="message-meta">How can I help you today?</div>
+            </div>
+        </div>
+
+        <div class="chat-suggestions">
+            <button class="suggestion-btn" onclick="sendQuickMessage('I have a fever')">Fever</button>
+            <button class="suggestion-btn" onclick="sendQuickMessage('Pregnancy care tips')">Pregnancy</button>
+            <button class="suggestion-btn" onclick="sendQuickMessage('Child health basics')">Child Care</button>
+            <button class="suggestion-btn" onclick="sendQuickMessage('Emergency help')">Emergency</button>
+        </div>
+
+        <form class="chat-input-area" onsubmit="handleChatSubmit(event)">
+            <input type="text" id="chat-input" class="chat-input" placeholder="Type your symptom..." autocomplete="off"
+                data-i18n="search_health">
+            <button type="submit" class="send-chat">➡</button>
+        </form>
+    </div>
+</body>
+
+</html>

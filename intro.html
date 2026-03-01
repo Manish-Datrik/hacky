@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction - Ydhya</title>
+    <!-- Favicon (Emoji placeholder) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .intro-hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .intro-hero h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 20px;
+            max-width: 800px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-hero p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 650px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .hero-card {
+            padding: 40px;
+            max-width: 900px;
+        }
+
+        /* Modal Specific Styles */
+        .modal-content {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .modal-content h2 {
+            color: var(--primary);
+            font-size: 1.75rem;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .popup-choices {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .choice-btn {
+            padding: 20px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .choice-btn.pink {
+            background: #2563eb;
+        }
+
+        .choice-btn.green {
+            background: #10b981;
+        }
+
+        .choice-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .choice-icon {
+            font-size: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="toast-container"></div>
+
+    <main class="intro-hero animate-fade-in">
+        <div class="hero-card glass animate-fade-in">
+            <h1 data-i18n="intro_title">Bridging Education and Healthcare for Rural Communities</h1>
+            <p data-i18n="intro_p">
+                Many rural areas lack medical awareness and quality education.
+                Ydhya provides trusted guidance and learning support in one easy platform.
+            </p>
+            <div class="logo-box" style="font-size: 4rem;">🌱</div>
+        </div>
+    </main>
+
+    <!-- Main Popup (Core Feature) -->
+    <div id="welcome-modal" class="modal-overlay">
+        <div class="modal glass animate-fade-in">
+            <div class="modal-content">
+                <h2 data-i18n="welcome_title">Welcome to Ydhya</h2>
+                <p data-i18n="welcome_p">
+                    Ydhya helps you learn better and stay healthy by providing education support and
+                    healthcare awareness designed especially for rural communities.
+                </p>
+
+                <div class="popup-choices">
+                    <a href="medication.html" class="choice-btn green">
+                        <span class="choice-icon">🏥</span>
+                        <span data-i18n="med_help">Medication Help</span>
+                    </a>
+                    <a href="education.html" class="choice-btn pink">
+                        <span class="choice-icon">📚</span>
+                        <span data-i18n="edu_help">Education Help</span>
+                    </a>
+                    <a href="translator.html" class="choice-btn blue" style="background: var(--primary);">
+                        <span class="choice-icon">🌍</span>
+                        <span data-i18n="translator">Translator</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Auto-show modal after 2 seconds
+        window.onload = function () {
+            setTimeout(() => {
+                toggleModal('welcome-modal', true);
+            }, 2000);
+        };
+    </script>
+</body>
+
+</html>

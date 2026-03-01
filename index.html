@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ydhya - Login/Signup</title>
+    <!-- Favicon (Emoji placeholder) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .auth-container {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .auth-title {
+            margin-bottom: 30px;
+        }
+
+        .auth-title h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .auth-title p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .auth-toggle {
+            display: flex;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 30px;
+        }
+
+        .auth-toggle button {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .auth-toggle button.active {
+            background: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            color: var(--primary);
+        }
+
+        .auth-form {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .auth-form.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-footer {
+            margin-top: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .logo-box {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="toast-container"></div>
+
+    <main class="auth-container p-container animate-fade-in">
+        <div class="auth-card glass">
+            <span class="logo-box">🌱</span>
+            <div class="auth-title">
+                <h1 data-i18n="brand">Ydhya</h1>
+                <p data-i18n="tagline">Bridging the Rural Gap</p>
+            </div>
+
+            <div class="auth-toggle">
+                <button id="toggle-login" class="active" onclick="switchAuth('login')" data-i18n="login">Login</button>
+                <button id="toggle-signup" onclick="switchAuth('signup')" data-i18n="signup">Signup</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form active" onsubmit="handleAuth(event, 'login')">
+                <div class="form-group">
+                    <label for="login-email" data-i18n="email_label">Email Address</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" data-i18n="email_placeholder"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password" data-i18n="password_label">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password"
+                        data-i18n="password_placeholder" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" data-i18n="login_btn">Login to Account</button>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signup-form" class="auth-form" onsubmit="handleAuth(event, 'signup')">
+                <div class="form-group">
+                    <label for="signup-name" data-i18n="signup_name_label">Full Name</label>
+                    <input type="text" id="signup-name" placeholder="Enter your full name"
+                        data-i18n="signup_name_placeholder" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email" data-i18n="email_label">Email Address</label>
+                    <input type="email" id="signup-email" placeholder="Enter your email" data-i18n="email_placeholder"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password" data-i18n="signup_password_label">Create Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a password"
+                        data-i18n="signup_password_placeholder" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password" data-i18n="signup_confirm_label">Confirm Password</label>
+                    <input type="password" id="confirm-password" placeholder="Repeat your password"
+                        data-i18n="signup_confirm_placeholder" required>
+                </div>
+                <button type="submit" class="btn btn-secondary btn-block" data-i18n="signup_btn">Create Free
+                    Account</button>
+            </form>
+
+            <div class="form-footer">
+                <p data-i18n="footer_text">Simplifying healthcare and education for all.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Specific UI switch for Login/Signup
+        function switchAuth(type) {
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const loginBtn = document.getElementById('toggle-login');
+            const signupBtn = document.getElementById('toggle-signup');
+
+            if (type === 'login') {
+                loginForm.classList.add('active');
+                signupForm.classList.remove('active');
+                loginBtn.classList.add('active');
+                signupBtn.classList.remove('active');
+            } else {
+                loginForm.classList.remove('active');
+                signupForm.classList.add('active');
+                loginBtn.classList.remove('active');
+                signupBtn.classList.add('active');
+            }
+        }
+    </script>
+</body>
+
+</html>

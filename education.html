@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Support - Ydhya</title>
+    <!-- Favicon (Emoji placeholder) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            padding: 40px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            margin: 40px 0 20px;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-shadow: none;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .edu-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .edu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+
+        .edu-icon {
+            font-size: 3rem;
+            background: rgba(37, 99, 235, 0.1);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .edu-card h3 {
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+        }
+
+        .edu-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .back-nav {
+            margin: 20px 0;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .edu-badge {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        /* Subject Navigation */
+        .edu-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .level-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 40px 0 20px;
+        }
+
+        .level-header h2 {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .level-header .badge {
+            background: #ffd700;
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+    </style>
+</head>
+
+<body style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);">
+
+    <div id="toast-container"></div>
+
+    <div class="container animate-fade-in">
+        <nav class="back-nav">
+            <a href="intro.html" class="back-btn" data-i18n="back_selection">⬅ Back to Selection</a>
+        </nav>
+
+        <header class="page-header">
+            <h1 data-i18n="edu_title">Structured Learning Support</h1>
+            <p data-i18n="edu_tagline">Your journey from basic foundation to specialized knowledge.</p>
+        </header>
+
+        <!-- Top Segments Navigation -->
+        <nav class="edu-nav">
+            <a href="#math-sec" class="nav-item" data-i18n="math">🔢 Mathematics</a>
+            <a href="#science-sec" class="nav-item" data-i18n="science">🔬 Science</a>
+            <a href="#coding-sec" class="nav-item" data-i18n="coding">💻 Coding Language</a>
+        </nav>
+
+        <style>
+            /* Premium Inline Detail Styles */
+            .edu-card {
+                position: relative;
+                overflow: hidden;
+                height: auto;
+                max-height: 500px;
+                transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .edu-card.expanded {
+                max-height: 2000px;
+                /* Large enough to fit content */
+                background: white;
+                border-color: var(--primary);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            }
+
+            .detail-content {
+                max-height: 0;
+                overflow: hidden;
+                transition: all 0.5s ease;
+                opacity: 0;
+                padding-top: 0;
+                border-top: 1px solid rgba(0, 0, 0, 0);
+                margin-top: 0;
+            }
+
+            .edu-card.expanded .detail-content {
+                max-height: 1000px;
+                opacity: 1;
+                padding-top: 20px;
+                margin-top: 20px;
+                border-top: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .edu-card.expanded .close-detail,
+            .edu-card.expanded .video-btn {
+                display: block;
+            }
+
+            .edu-card.expanded .start-btn {
+                display: none;
+            }
+
+            .video-btn {
+                display: none;
+                background: #10b981;
+                color: white;
+                margin-top: 15px;
+            }
+
+            .video-btn:hover {
+                background: #059669;
+            }
+        </style>
+
+        <!-- MATHEMATICS SECTION -->
+        <div id="math-sec">
+            <div class="level-header">
+                <span class="badge" data-i18n="math_badge">Class 6</span>
+                <h2 data-i18n="math_sec_title">Mathematics: Number Mastery</h2>
+            </div>
+            <div class="chapter-grid">
+                <div class="edu-card glass" id="card-math_l1_c1">
+                    <span class="edu-icon">🔢</span>
+                    <h3 data-i18n="math_topic">Chapter 1: Knowing Our Numbers</h3>
+                    <p data-i18n="math_l1_c1_desc">Learn how to read, write, and compare large numbers in both Indian
+                        and International systems.</p>
+                    <div class="detail-content" id="detail-math_l1_c1"></div>
+                    <div class="flex-center" style="gap: 10px;">
+                        <button class="btn btn-primary start-btn" onclick="showEduDetail(this, 'math_l1_c1')"
+                            data-i18n="start_chapter">Start
+                            Chapter</button>
+                        <button class="btn video-btn" onclick="showNotes('math_l1_c1')" style="background: #8b5cf6;"
+                            data-i18n="show_notes">Show Notes</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideEduDetail(this)"
+                            data-i18n="close">Close</button>
+                    </div>
+                </div>
+                <div class="edu-card glass" id="card-math_l1_c2">
+                    <span class="edu-icon">➕</span>
+                    <h3 data-i18n="math_l1_c2_title">Chapter 2: Whole Numbers</h3>
+                    <p data-i18n="math_l1_c2_desc">Explore the family of numbers starting with zero and their
+                        properties.</p>
+                    <div class="detail-content" id="detail-math_l1_c2"></div>
+                    <div class="flex-center" style="gap: 10px;">
+                        <button class="btn btn-primary start-btn" onclick="showEduDetail(this, 'math_l1_c2')"
+                            data-i18n="start_chapter">Start
+                            Chapter</button>
+                        <button class="btn video-btn" onclick="showNotes('math_l1_c2')" style="background: #8b5cf6;"
+                            data-i18n="show_notes">Show Notes</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideEduDetail(this)"
+                            data-i18n="close">Close</button>
+                    </div>
+                </div>
+                <div class="edu-card glass" id="card-math_l1_c3">
+                    <span class="edu-icon">🎲</span>
+                    <h3 data-i18n="math_l1_c3_title">Chapter 3: Playing with Numbers</h3>
+                    <p data-i18n="math_l1_c3_desc">Discover the magic of factors, multiples, and prime numbers.</p>
+                    <div class="detail-content" id="detail-math_l1_c3"></div>
+                    <div class="flex-center" style="gap: 10px;">
+                        <button class="btn btn-primary start-btn" onclick="showEduDetail(this, 'math_l1_c3')"
+                            data-i18n="start_chapter">Start Chapter</button>
+                        <button class="btn video-btn" onclick="showNotes('math_l1_c3')" style="background: #8b5cf6;"
+                            data-i18n="show_notes">Show Notes</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideEduDetail(this)"
+                            data-i18n="close">Close</button>
+                    </div>
+                </div>
+                <div class="edu-card glass" id="card-math_l1_c4">
+                    <span class="edu-icon">📐</span>
+                    <h3 data-i18n="math_l1_c4_title">Chapter 4: Basic Geometrical Ideas</h3>
+                    <p data-i18n="math_l1_c4_desc">Understanding points, lines, and shapes in our world.</p>
+                    <div class="detail-content" id="detail-math_l1_c4"></div>
+                    <div class="flex-center" style="gap: 10px;">
+                        <button class="btn btn-primary start-btn" onclick="showEduDetail(this, 'math_l1_c4')"
+                            data-i18n="start_chapter">Start Chapter</button>
+                        <button class="btn video-btn" onclick="showNotes('math_l1_c4')" style="background: #8b5cf6;"
+                            data-i18n="show_notes">Show Notes</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideEduDetail(this)"
+                            data-i18n="close">Close</button>
+                    </div>
+                </div>
+                <div class="edu-card glass" id="card-math_l1_c5">
+                    <span class="edu-icon">🔺</span>
+                    <h3 data-i18n="math_l1_c5_title">Chapter 5: Understanding Elementary Shapes</h3>
+                    <p data-i18n="math_l1_c5_desc">Learning about triangles, quadrilaterals, and polygons.</p>
+                    <div class="detail-content" id="detail-math_l1_c5"></div>
+                    <div class="flex-center" style="gap: 10px;">
+                        <button class="btn btn-primary start-btn" onclick="showEduDetail(this, 'math_l1_c5')"
+                            data-i18n="start_chapter">Start Chapter</button>
+                        <button class="btn video-btn" onclick="showNotes('math_l1_c5')" style="background: #8b5cf6;"
+                            data-i18n="show_notes">Show Notes</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideEduDetail(this)"
+                            data-i18n="close">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCIENCE SECTION -->
+        <div id="science-sec">
+            <div class="level-header">
+                <span class="badge" data-i18n="math_badge">Class 6</span>
+                <h2 data-i18n="science_topic">Science: Wonders of Discovery</h2>
+            </div>
+            <div class="chapter-grid">
+                <div class="edu-card glass" id="card-science_l1_c1">
+                    <span class="edu-icon">🍎</span>
+                    <h3 data-i18n="science_l1_c1_title">Chapter 1: Food Sources</h3>
+                    <p data-i18n="science_l1_c1_desc">Every living thing needs food. Let's explore where our delicious
+                        food comes from.</p>
+                    <div class="detail-content" id="detail-science_l1_c1"></div>
+                    <div class="flex-center" style="gap: 10px;">
+                        <button class="btn btn-primary start-btn" onclick="showEduDetail(this, 'science_l1_c1')"
+                            data-i18n="start_chapter">Start
+                            Chapter</button>
+                        <button class="btn video-btn" onclick="showNotes('science_l1_c1')" style="background: #8b5cf6;"
+                            data-i18n="show_notes">Show Notes</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideEduDetail(this)"
+                            data-i18n="close">Close</button>
+                    </div>
+                </div>
+                <div class="edu-card glass" id="card-science_l1_c2">
+                    <span class="edu-icon">🥗</span>
+                    <h3 data-i18n="science_l1_c2_title">Chapter 2: Components of Food</h3>
+                    <p data-i18n="science_l1_c2_desc">What makes food healthy? Learn about nutrients that help our body
+                        grow and stay strong.</p>
+                    <div class="detail-content" id="detail-science_l1_c2"></div>
+                    <div class="flex-center" style="gap: 10px;">
+                        <button class="btn btn-primary start-btn" onclick="showEduDetail(this, 'science_l1_c2')"
+                            data-i18n="start_chapter">Start
+                            Chapter</button>
+                        <button class="btn video-btn" onclick="showNotes('science_l1_c2')" style="background: #8b5cf6;"
+                            data-i18n="show_notes">Show Notes</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideEduDetail(this)"
+                            data-i18n="close">Close</button>
+                    </div>
+                </div>
+                <div class="edu-card glass" id="card-science_l1_c3">
+                    <span class="edu-icon">🧶</span>
+                    <h3 data-i18n="science_l1_c3_title">Chapter 3: Fibre to Fabric</h3>
+                    <p data-i18n="science_l1_c3_desc">How different clothes are made from natural and synthetic fibres.
+                    </p>
+                    <div class="detail-content" id="detail-science_l1_c3"></div>
+                    <div class="flex-center" style="gap: 10px;">
+                        <button class="btn btn-primary start-btn" onclick="showEduDetail(this, 'science_l1_c3')"
+                            data-i18n="start_chapter">Start Chapter</button>
+                        <button class="btn video-btn" onclick="showNotes('science_l1_c3')" style="background: #8b5cf6;"
+                            data-i18n="show_notes">Show Notes</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideEduDetail(this)"
+                            data-i18n="close">Close</button>
+                    </div>
+                </div>
+                <div class="edu-card glass" id="card-science_l1_c4">
+                    <span class="edu-icon">📦</span>
+                    <h3 data-i18n="science_l1_c4_title">Chapter 4: Sorting Materials</h3>
+                    <p data-i18n="science_l1_c4_desc">Observing properties like luster, hardness, and transparency.</p>
+                    <div class="detail-content" id="detail-science_l1_c4"></div>
+                    <div class="flex-center" style="gap: 10px;">
+                        <button class="btn btn-primary start-btn" onclick="showEduDetail(this, 'science_l1_c4')"
+                            data-i18n="start_chapter">Start Chapter</button>
+                        <button class="btn video-btn" onclick="showNotes('science_l1_c4')" style="background: #8b5cf6;"
+                            data-i18n="show_notes">Show Notes</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideEduDetail(this)"
+                            data-i18n="close">Close</button>
+                    </div>
+                </div>
+                <div class="edu-card glass" id="card-science_l1_c5">
+                    <span class="edu-icon">⚗</span>
+                    <h3 data-i18n="science_l1_c5_title">Chapter 5: Separation of Substances</h3>
+                    <p data-i18n="science_l1_c5_desc">Methods like handpicking, winnowing, and filtration.</p>
+                    <div class="detail-content" id="detail-science_l1_c5"></div>
+                    <div class="flex-center" style="gap: 10px;">
+                        <button class="btn btn-primary start-btn" onclick="showEduDetail(this, 'science_l1_c5')"
+                            data-i18n="start_chapter">Start Chapter</button>
+                        <button class="btn video-btn" onclick="showNotes('science_l1_c5')" style="background: #8b5cf6;"
+                            data-i18n="show_notes">Show Notes</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideEduDetail(this)"
+                            data-i18n="close">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CODING SECTION -->
+        <div id="coding-sec">
+            <div class="level-header">
+                <span class="badge" data-i18n="coding_badge">Level 1</span>
+                <h2 data-i18n="coding_topic">Coding Language: Modern Logic</h2>
+            </div>
+            <div class="chapter-grid">
+                <div class="edu-card glass" id="card-coding_l1">
+                    <span class="edu-icon">💻</span>
+                    <h3 data-i18n="html_title">Chapter 1: The Main HTML</h3>
+                    <p data-i18n="html_desc">Learn how to build the skeleton of a website using simple tags and
+                        structure.</p>
+                    <div class="detail-content" id="detail-coding_l1"></div>
+                    <div class="flex-center" style="gap: 10px;">
+                        <button class="btn btn-primary start-btn" onclick="showEduDetail(this, 'coding_l1')"
+                            data-i18n="start_chapter">Start
+                            Chapter</button>
+                        <button class="btn video-btn" onclick="showNotes('coding_l1')" style="background: #8b5cf6;"
+                            data-i18n="show_notes">Show
+                            Notes</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideEduDetail(this)"
+                            data-i18n="close">Close</button>
+                    </div>
+                </div>
+                <div class="edu-card glass" id="card-coding_l2">
+                    <span class="edu-icon">🌐</span>
+                    <h3 data-i18n="css_title">Chapter 2: CSS</h3>
+                    <p data-i18n="css_desc">Learn how to make your website look beautiful with colors, fonts, and
+                        designs.</p>
+                    <div class="detail-content" id="detail-coding_l2"></div>
+                    <div class="flex-center" style="gap: 10px;">
+                        <button class="btn btn-primary start-btn" onclick="showEduDetail(this, 'coding_l2')"
+                            data-i18n="start_chapter">Start
+                            Chapter</button>
+                        <button class="btn video-btn" onclick="showNotes('coding_l2')" style="background: #8b5cf6;"
+                            data-i18n="show_notes">Show
+                            Notes</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideEduDetail(this)"
+                            data-i18n="close">Close</button>
+                    </div>
+                </div>
+                <div class="edu-card glass" id="card-coding_l3">
+                    <span class="edu-icon">⚙</span>
+                    <h3 data-i18n="js_title">Chapter 3: Interactivity</h3>
+                    <p data-i18n="js_desc">Making your website come alive with buttons that do things using JavaScript.
+                    </p>
+                    <div class="detail-content" id="detail-coding_l3"></div>
+                    <div class="flex-center" style="gap: 10px;">
+                        <button class="btn btn-primary start-btn" onclick="showEduDetail(this, 'coding_l3')"
+                            data-i18n="start_chapter">Start
+                            Chapter</button>
+                        <button class="btn video-btn" onclick="showNotes('coding_l3')" style="background: #8b5cf6;"
+                            data-i18n="show_notes">Show
+                            Notes</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideEduDetail(this)"
+                            data-i18n="close">Close</button>
+                    </div>
+                </div>
+                <div class="edu-card glass" id="card-coding_l4">
+                    <span class="edu-icon">🎨</span>
+                    <h3 data-i18n="ui_ux_title">Chapter 4: UI/UX Masterclass</h3>
+                    <p data-i18n="ui_ux_desc">Learn the secrets of professional design and premium user experience.</p>
+                    <div class="detail-content" id="detail-coding_l4"></div>
+                    <div class="flex-center" style="gap: 10px;">
+                        <button class="btn btn-primary start-btn" onclick="showEduDetail(this, 'coding_l4')"
+                            data-i18n="start_chapter">Start
+                            Chapter</button>
+                        <button class="btn video-btn" onclick="showNotes('coding_l4')" style="background: #8b5cf6;"
+                            data-i18n="show_notes">Show
+                            Notes</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideEduDetail(this)"
+                            data-i18n="close">Close</button>
+                    </div>
+                </div>
+                <div class="edu-card glass" id="card-coding_l5">
+                    <span class="edu-icon">🚀</span>
+                    <h3 data-i18n="launch_title">Chapter 5: Launching Your Site</h3>
+                    <p data-i18n="launch_desc">How to share your creation with the whole world on the internet.</p>
+                    <div class="detail-content" id="detail-coding_l5"></div>
+                    <div class="flex-center" style="gap: 10px;">
+                        <button class="btn btn-primary start-btn" onclick="showEduDetail(this, 'coding_l5')"
+                            data-i18n="start_chapter">Start
+                            Chapter</button>
+                        <button class="btn video-btn" onclick="showNotes('coding_l5')" style="background: #8b5cf6;"
+                            data-i18n="show_notes">Show
+                            Notes</button>
+                        <button class="btn btn-secondary close-detail" onclick="hideEduDetail(this)"
+                            data-i18n="close">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+    <!-- Education Chatbot UI -->
+    <div id="chat-window" class="chat-window glass animate-fade-in">
+        <div class="chat-header">
+            <h3 data-i18n="guru_name">🎓 Knowledge Guru</h3>
+            <span class="close-chat" onclick="toggleChat()">✖</span>
+        </div>
+        <div id="chat-messages" class="chat-messages">
+            <div class="message bot" data-i18n="guru_welcome">
+                Namaste! I am your Knowledge Guru. I can help you learn anything—from Math and Science to the logic of
+                Coding. What's on your mind today?
+            </div>
+        </div>
+        <div class="chat-suggestions">
+            <button class="suggestion-btn" onclick="sendQuickMessage('Teach me math', 'education')">Math</button>
+            <button class="suggestion-btn"
+                onclick="sendQuickMessage('How do crops grow?', 'education')">Science</button>
+            <button class="suggestion-btn" onclick="sendQuickMessage('What is coding?', 'education')">Coding
+                Language</button>
+            <button class="suggestion-btn" onclick="sendQuickMessage('Why is education important?', 'education')">Why
+                Learn?</button>
+        </div>
+        <form class="chat-input-area" onsubmit="handleChatSubmit(event, 'education')">
+            <div class="flex-between" style="gap: 10px;">
+                <input type="text" id="chat-input" class="chat-input" placeholder="Ask a question..." style="flex: 1;"
+                    autocomplete="off" data-i18n="ask_question">
+                <button type="submit" class="send-chat">➡</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Floating Chat Button -->
+    <div class="chat-btn" onclick="toggleChat()" style="background: var(--primary);">
+        <span>🎓</span>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
